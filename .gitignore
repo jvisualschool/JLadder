@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/ *.swp
+
+# Deployment/Secret files
+DEPLOYMENT.md
+*.pem
+*.key
+.env
+
+# Project specific
+웹기반 온라인 사다리 요청.txt

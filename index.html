@@ -1,0 +1,243 @@
+<html lang="ko" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLadder - Premium Ladder Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Noto+Sans+KR:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button id="splash-btn" class="home-btn" aria-label="About">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </button>
+                <div class="logo">JLadder</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="lang-toggle" class="icon-btn"
+                    style="font-weight: 700; font-size: 0.8rem; width: 40px; height: 40px;">
+                    EN
+                </button>
+                <button id="ascii-direction-toggle-btn" class="secondary-btn small" data-i18n="direction-vertical"
+                    style="display: none; padding: 6px 12px; font-size: 0.8rem;">세로</button>
+                <button id="all-start-btn" class="action-btn" style="display: none; padding: 6px 16px;">START</button>
+            </div>
+        </header>
+
+        <!-- Screen 1: Setup -->
+        <section id="setup-screen" class="screen active">
+            <div class="card intro-card">
+                <h1 data-i18n="main-title"><span class="thin">Online</span> Ladder <span class="thin">Game</span></h1>
+                <p data-i18n="main-subtitle">긴장감 넘치는 추첨의 순간을 경험하세요.</p>
+
+                <div class="setup-header-row">
+                    <div class="control-group">
+                        <label data-i18n="participants-label">참여 인원</label>
+                        <div class="number-input">
+                            <button class="btn-minus" data-target="player-count">-</button>
+                            <input type="number" id="player-count" value="4" min="2" max="20">
+                            <button class="btn-plus" data-target="player-count">+</button>
+                        </div>
+                    </div>
+
+                    <div class="auto-fill-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="auto-fill-checkbox">
+                            <span class="checkmark"></span>
+                            <span data-i18n="input-auto">자동완성</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="manual-input-area" class="input-area">
+                    <!-- Dynamic inputs based on count -->
+                    <div class="players-column">
+                        <h3 data-i18n="players-title">참가자</h3>
+                        <div id="player-inputs" class="input-list"></div>
+                    </div>
+                    <div class="results-column">
+                        <h3 data-i18n="results-title">결과</h3>
+                        <div id="result-inputs" class="input-list"></div>
+                    </div>
+                </div>
+
+                <div class="visual-selector">
+                    <h3 data-i18n="visual-style-title">시각 효과 선택</h3>
+                    <div class="style-options">
+                        <div class="style-option active" data-style="3d">
+                            <div class="preview p-3d"></div>
+                            <span>3D View</span>
+                        </div>
+                        <div class="style-option" data-style="classic">
+                            <div class="preview p-classic"></div>
+                            <span>Classic</span>
+                        </div>
+                        <div class="style-option" data-style="ascii">
+                            <div class="preview p-ascii"></div>
+                            <span>ASCII</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn" data-i18n="start-game-btn">게임 시작</button>
+            </div>
+        </section>
+
+        <!-- Screen 2: Game -->
+        <section id="game-screen" class="screen">
+            <!-- Game Header moved to top Header -->
+
+            <!-- 3D Material Controls (only visible in 3D mode) -->
+            <div id="material-controls" class="material-controls" style="display: none;">
+                <div class="material-options-compact">
+                    <div class="material-option-compact active" data-material="metal" title="금속"><i
+                            class="fas fa-cog"></i></div>
+                    <div class="material-option-compact" data-material="wood" title="목재"><i class="fas fa-tree"></i>
+                    </div>
+                    <div class="material-option-compact" data-material="crystal" title="크리스탈"><i class="fas fa-gem"></i>
+                    </div>
+                    <div class="material-option-compact" data-material="plastic" title="플라스틱"><i
+                            class="fas fa-palette"></i></div>
+                    <div class="material-option-compact" data-material="nature" title="자연"><i class="fas fa-leaf"></i>
+                    </div>
+                    <span class="v-separator">|</span>
+                    <div class="camera-toggle-btn" id="camera-toggle-btn" title="카메라 모드 변경 (Perspective/Isometric)">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="camera-toggle-btn" id="direction-toggle-btn" title="진행 방향 변경 (세로/가로)">
+                        <i class="fas fa-arrows-alt-v"></i>
+                    </div>
+                    <label class="wireframe-label">
+                        <input type="checkbox" id="wireframe-toggle-game">
+                        <span><i class="fas fa-border-all"></i></span>
+                    </label>
+                </div>
+            </div>
+
+
+            <div class="canvas-wrapper">
+                <canvas id="ladder-canvas"></canvas>
+                <pre id="ascii-display" class="ascii-display"></pre>
+            </div>
+
+            <div class="selection-indicator">
+                <p data-i18n="game-indicator">'START' 버튼을 눌러 전체 추첨을 시작하세요.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <strong>JLadder</strong>
+                    <span class="footer-separator">|</span>
+                    <span>Three.js · HTML5 Canvas</span>
+                </div>
+                <div class="footer-section">
+                    <span>Developed by <a href="https://jvibeschool.com/" target="_blank"
+                            rel="noopener noreferrer">Jinho Jung</a></span>
+                    <span class="footer-separator">·</span>
+                    <span>2026.1</span>
+                </div>
+            </div>
+        </footer>
+
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content result-card">
+                <h2 data-i18n="result-modal-title"><i class="fas fa-trophy"
+                        style="color: #facc15; margin-right: 10px;"></i>최종 결과</h2>
+                <div id="result-list" class="result-list">
+                    <!-- Dynamic results -->
+                </div>
+                <div class="action-buttons" style="display: flex; gap: 10px;">
+                    <button id="replay-btn" class="primary-btn" style="flex: 7;">
+                        <i class="fas fa-sync-alt" style="margin-right: 8px;"></i><span data-i18n="replay-btn">다시
+                            추첨</span>
+                    </button>
+                    <button id="restart-btn" class="secondary-btn" style="flex: 3;">
+                        <i class="fas fa-home" style="margin-right: 5px;"></i>HOME
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Splash Modal -->
+        <div id="splash-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content splash-modal-content">
+                <button class="modal-close" id="splash-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="splash-image-container">
+                    <img src="splash.jpg" alt="JLadder" class="splash-image">
+                </div>
+                <div class="splash-info">
+                    <h2>JLadder</h2>
+                    <div class="splash-details">
+                        <div class="splash-item">
+                            <span class="splash-label">Technology</span>
+                            <span class="splash-value">Three.js · HTML5 Canvas</span>
+                        </div>
+                        <div class="splash-separator">|</div>
+                        <div class="splash-item">
+                            <span class="splash-label">Developer</span>
+                            <span class="splash-value"><a href="https://jvibeschool.com/" target="_blank"
+                                    rel="noopener noreferrer">Jinho Jung</a></span>
+                        </div>
+                        <div class="splash-separator">|</div>
+                        <div class="splash-item">
+                            <span class="splash-label">Release</span>
+                            <span class="splash-value">2026.1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="ladder3d.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
